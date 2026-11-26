@@ -32,7 +32,8 @@ scripts/run-local.sh -check get_invitations -args '{"person":"Kim"}'   # live sm
 - **Nothing on disk.** No token or response persistence; cache only in memory per session.
 - stdout is the MCP protocol – log only to stderr (`slog`).
 - The password comes from env only, never a flag; never log credentials or tokens.
-- Don't read `.env.local` (real credentials); `.env.sample` shows the keys (`PLAYER360_*`).
+- Never read env files (`.env`, `.env.*`, e.g. `.env.local` or a Hermes `.env`): they hold real credentials.
+  Only `.env.sample` may be read; it shows the keys (`PLAYER360_*`).
 - The API is undocumented: when adding an endpoint, document it in the README API table and add it to the
   fake API in `main_test.go`.
 - Tool descriptions are what the model reads: keep them precise and keep times in the configured zone with offset.
