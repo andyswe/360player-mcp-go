@@ -6,13 +6,10 @@
 //
 // Settings come from the environment (or flags):
 //
-//	360PLAYER_USERNAME  e-mail of the 360Player account (required)
-//	360PLAYER_PASSWORD  its password (required)
-//	360PLAYER_TIMEZONE  time zone of the output, default Europe/Stockholm
-//	360PLAYER_APP_URL   web app URL, default https://app.360player.com
-//
-// The names start with a digit, so a POSIX shell can't export them; MCP clients
-// (env maps) and env(1) can set them.
+//	PLAYER360_USERNAME  e-mail of the 360Player account (required)
+//	PLAYER360_PASSWORD  its password (required)
+//	PLAYER360_TIMEZONE  time zone of the output, default Europe/Stockholm
+//	PLAYER360_APP_URL   web app URL, default https://app.360player.com
 //
 // stdout carries the MCP protocol; logs go to stderr.
 package main
@@ -54,16 +51,16 @@ func env(names ...string) string {
 }
 
 func main() {
-	username := flag.String("username", env("360PLAYER_USERNAME"), "account e-mail (env 360PLAYER_USERNAME)")
-	tz := flag.String("timezone", env("360PLAYER_TIMEZONE"), "time zone for output (env 360PLAYER_TIMEZONE, default Europe/Stockholm)")
-	appURL := flag.String("app-url", env("360PLAYER_APP_URL"), "web app URL (env 360PLAYER_APP_URL, default "+player360.DefaultAppURL+")")
+	username := flag.String("username", env("PLAYER360_USERNAME"), "account e-mail (env PLAYER360_USERNAME)")
+	tz := flag.String("timezone", env("PLAYER360_TIMEZONE"), "time zone for output (env PLAYER360_TIMEZONE, default Europe/Stockholm)")
+	appURL := flag.String("app-url", env("PLAYER360_APP_URL"), "web app URL (env PLAYER360_APP_URL, default "+player360.DefaultAppURL+")")
 	cacheTTL := flag.Duration("cache-ttl", 5*time.Minute, "how long answers are reused within one session")
 	showVersion := flag.Bool("version", false, "print the version and exit")
 	check := flag.String("check", "", "log in, run one tool (get_invitations, list_family, list_events, get_event), print JSON and exit")
 	checkArgs := flag.String("args", "{}", "JSON arguments for -check, e.g. '{\"person\":\"Kim\"}'")
 	flag.Usage = func() {
 		fmt.Fprintf(flag.CommandLine.Output(), "Usage: %s [options]\n\nRead-only MCP server (stdio) for 360Player. "+
-			"Started by an MCP client, not by hand.\nThe password is read from 360PLAYER_PASSWORD only.\n\n", os.Args[0])
+			"Started by an MCP client, not by hand.\nThe password is read from PLAYER360_PASSWORD only.\n\n", os.Args[0])
 		flag.PrintDefaults()
 	}
 	flag.Parse()
@@ -80,9 +77,9 @@ func main() {
 
 	log := slog.New(slog.NewTextHandler(os.Stderr, nil))
 	log.Info("360player-mcp starting", "version", version)
-	password := env("360PLAYER_PASSWORD")
+	password := env("PLAYER360_PASSWORD")
 	if *username == "" || password == "" {
-		log.Error("360PLAYER_USERNAME and 360PLAYER_PASSWORD must be set")
+		log.Error("PLAYER360_USERNAME and PLAYER360_PASSWORD must be set")
 		os.Exit(exitConfig)
 	}
 	loc, err := time.LoadLocation(*tz)

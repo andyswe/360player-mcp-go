@@ -24,14 +24,13 @@ Times are output in the configured zone with UTC offset. Time inputs accept `now
 
 | Env | Flag | Default |
 |---|---|---|
-| `360PLAYER_USERNAME` | `-username` | required |
-| `360PLAYER_PASSWORD` | – (env only) | required |
-| `360PLAYER_TIMEZONE` | `-timezone` | `Europe/Stockholm` |
-| `360PLAYER_APP_URL` | `-app-url` | `https://app.360player.com` |
+| `PLAYER360_USERNAME` | `-username` | required |
+| `PLAYER360_PASSWORD` | – (env only) | required |
+| `PLAYER360_TIMEZONE` | `-timezone` | `Europe/Stockholm` |
+| `PLAYER360_APP_URL` | `-app-url` | `https://app.360player.com` |
 | – | `-cache-ttl` | `5m` (in-memory, per session) |
 
-The names start with a digit, so bash can't `export` them; set them in the MCP client's `env:` map or
-with `env(1)` (as `scripts/run-local.sh` does). `.env.sample` lists the keys.
+`.env.sample` lists the keys.
 
 `-check <tool> [-args '<json>']` logs in, runs the tool once, prints JSON and exits
 (exit codes: 1 config, 4 login refused, 5 API error). `-version` prints the version.
@@ -50,8 +49,8 @@ mcp_servers:
   player360:
     command: /path/to/360player-mcp
     env:
-      360PLAYER_USERNAME: ...
-      360PLAYER_PASSWORD: ...
+      PLAYER360_USERNAME: ...
+      PLAYER360_PASSWORD: ...
 ```
 
 ## API (undocumented, as used)
