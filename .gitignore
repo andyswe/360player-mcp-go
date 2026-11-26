@@ -1,0 +1,5 @@
+.env.local
+.env.*
+!.env.sample
+bin/
+AGENT_local.md
